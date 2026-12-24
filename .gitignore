@@ -1,0 +1,4 @@
+*.csv
+backup-*.json
+.env
+__pycache__/
