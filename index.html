@@ -3,60 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Aditya Mehta | Swing trading chart studies and data work</title>
-<meta name="description" content="Chart studies with written reasoning, plus Python and data projects. Ahmedabad.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="color-scheme" content="dark">
+<title>Aditya Mehta | Technical analyst and swing trader</title>
+<meta name="description" content="Price action, swing trading, options and technical analysis. Ahmedabad.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
-<body data-page="home">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"></header>
-<main id="main">
-
-<section class="hero"><div class="wrap">
-<h1>I write down why, before I trust a chart.</h1>
-<p class="lede">I am Aditya Mehta, an MBA Business Intelligence student in <span data-city></span>. I study swing setups on daily charts and record what I saw, what would trigger action and what would prove me wrong. Step through an example.</p>
-<div id="hero-study"></div>
-<div class="actions"><a class="btn" href="studies.html">Read the chart studies</a><a class="btn line" href="#hire">Hire me for a project</a></div>
-</div></section>
-
-<section><div class="wrap">
-<h2>How I work through a setup</h2>
-<ol class="process">
-<li><strong>Context.</strong> Is the stock trending, ranging or falling? No trend or clear range, no study.</li>
-<li><strong>Structure.</strong> Mark the levels that buyers and sellers have already reacted to.</li>
-<li><strong>Trigger.</strong> Write the exact event that would matter, including what volume should do.</li>
-<li><strong>Invalidation.</strong> Write the price that ends the idea. This comes before any thought of upside.</li>
-<li><strong>Review.</strong> Record what happened against what was written, failures included.</li>
-</ol>
-</div></section>
-
-<section id="hire"><div class="wrap">
-<h2>Hire me for data and code</h2>
-<p>I take on freelance work that does not involve telling anyone what to buy or sell.</p>
-<div class="cols">
-<div><h3>Dashboards</h3><p>Python and SQL reporting for sales, operations or personal finance records.</p></div>
-<div><h3>Data clean-up and analysis</h3><p>Turn messy spreadsheets into reliable tables, charts and a short explanation.</p></div>
-<div><h3>Backtesting tools</h3><p>Code that tests <em>your</em> rules on <em>your</em> data. I do not supply or endorse a strategy.</p></div>
-<div><h3>Websites</h3><p>Small, fast HTML, CSS and JavaScript sites that cost little to run.</p></div>
-</div>
-<form id="enquiry">
-<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-<label>Type of work<select name="kind"><option>Dashboard</option><option>Data clean-up and analysis</option><option>Backtesting tool</option><option>Website</option><option>Something else</option></select></label>
-<label>What do you need, and by when?<textarea name="details" rows="5" required maxlength="1200"></textarea></label>
-<button class="btn">Write the email</button>
-<p class="msg" role="status"></p>
-</form>
-<p id="profiles"></p>
-</div></section>
-
-</main>
-<footer></footer>
-<noscript><p class="wrap">This site needs JavaScript for its charts and navigation. I am not registered with SEBI, and nothing here is investment advice.</p></noscript>
-<script src="config.js" defer></script>
-<script src="data/studies.js" defer></script>
-<script src="assets/main.js" defer></script>
+<body>
+<div id="root"></div>
+<noscript>This site needs JavaScript.</noscript>
+<script src="./config.js"></script>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

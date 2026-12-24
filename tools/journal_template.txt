@@ -1,1 +1,0 @@
-entry_date,exit_date,symbol,direction,entry,stop,exit,qty,costs,reason,mistake

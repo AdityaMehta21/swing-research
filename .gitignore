@@ -1,4 +1,5 @@
+node_modules/
+dist/
+.env
 *.csv
 backup-*.json
-.env
-__pycache__/
