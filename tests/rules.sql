@@ -17,23 +17,16 @@ grant execute on function must_be(text,bigint,text), must_fail(text,text) to ano
 insert into auth.users values ('00000000-0000-0000-0000-0000000000ad'), ('00000000-0000-0000-0000-00000000000b');
 insert into admins values ('00000000-0000-0000-0000-0000000000ad');
 set role authenticated; set test.uid = '00000000-0000-0000-0000-0000000000ad';
-insert into trades (symbol,instrument,side,entry_date,entry_price,quantity,published,screenshots) values ('A','Equity','Long','2026-01-01',10,1,true,'{a.png}'), ('B','Equity','Long','2026-01-01',10,1,false,'{b.png}');
-insert into storage.objects values ('shots','a.png'), ('shots','b.png');
-select must_be('select count(*) from trades', 2, 'admin sees all trades');
+insert into studies (symbol,pattern,title,data_until,published,screenshots) values
+ ('A','p','old published', current_date - 60, true, '{a.png}'),
+ ('B','p','old draft', current_date - 60, false, '{b.png}'),
+ ('C','p','recent published', current_date - 5, true, '{c.png}');
+insert into storage.objects values ('shots','a.png'), ('shots','b.png'), ('shots','c.png');
+select must_be('select count(*) from studies', 3, 'admin sees everything');
 set role anon; set test.uid = '';
-select must_be('select count(*) from trades', 0, 'nothing public before clearance');
-select must_be('select count(*) from storage.objects', 0, 'no screenshots before clearance');
-select must_fail($q$update settings set performance_cleared=true$q$, 'visitor switching on');
-select must_fail($q$delete from trades$q$, 'visitor deleting');
+select must_be('select count(*) from studies', 1, 'visitors see only old published charts');
+select must_be('select count(*) from storage.objects', 1, 'and only their screenshots');
+select must_fail($q$delete from studies$q$, 'visitor deleting');
 set role authenticated; set test.uid = '00000000-0000-0000-0000-00000000000b';
-select must_be('select count(*) from trades', 0, 'other account sees nothing');
-update settings set performance_cleared = true;
-select must_be('select count(*) from settings where performance_cleared', 0, 'other account cannot switch on');
-select must_fail($q$insert into trades (symbol,instrument,side,entry_date,entry_price,quantity) values ('C','Equity','Long','2026-01-01',1,1)$q$, 'other account adding');
-set test.uid = '00000000-0000-0000-0000-0000000000ad';
-update settings set performance_cleared = true;
-set role anon; select must_be('select count(*) from trades', 0, 'the tick without a registration number is not enough');
-set role authenticated; update settings set sebi_reg_number = 'INH000000000';
-set role anon; set test.uid = '';
-select must_be('select count(*) from trades', 1, 'only the published trade becomes public');
-select must_be('select count(*) from storage.objects', 1, 'only its screenshot becomes public');
+select must_be('select count(*) from studies', 1, 'another account is just a visitor');
+select must_fail($q$insert into studies (symbol,pattern,title,data_until) values ('D','p','t', current_date - 60)$q$, 'another account adding');
